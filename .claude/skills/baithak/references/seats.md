@@ -14,6 +14,13 @@ These are the five seats to build first, with `/newseat`. Until a seat is built 
 | `girish` | Girish Mathrubootham | `girish-mathrubootham` | B2B SaaS and India-to-global | Why sell this for ₹999 in India when the world will pay $500? | Market choice and SaaS go-to-market |
 | `deepinder` | Deepinder Goyal | `deepinder-goyal` | Consumer habit and operations at scale | Is this a daily habit, and what breaks at 10,000 orders a day? | Frequency and operational scale |
 
+## Wave-2 seats
+
+| Key | Name | Slug | Pillar | Owns the question | Dimension |
+|---|---|---|---|---|---|
+| `ashneer` | Ashneer Grover | `ashneer-grover` | Unit economics, pricing power, and dhandha viability | After CAC, discounts, and channel margins, does one unit actually make money, or is this a funded hobby? | Unit economics and dhandha |
+| `tanmay` | Tanmay Bhat | `tanmay-bhat` | Cultural fit, attention, and Indian audience adaptation | Will real Indians care enough to talk about this and adapt their habit, or is it a sterile metro pitch with zero pull? | Cultural fit and organic pull |
+
 Downside guard: `nithin`. When he is not seated, use `vembu`.
 
 ## Relevance weights
