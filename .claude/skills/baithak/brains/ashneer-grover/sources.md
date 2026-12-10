@@ -1,6 +1,6 @@
 # Sources: Ashneer Grover
 
-15 sources (15 video), 1,39,922 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+15 sources listed, 4 usable (S008, S010, S011, S014), about 19,000 usable words. The other 11 were left out because their captions were Hindi in Devanagari script. Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 
