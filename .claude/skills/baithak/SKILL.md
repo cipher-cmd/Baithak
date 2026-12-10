@@ -139,7 +139,7 @@ Spawn every seat with the Round 3 prompt. Save to `round-3.md` with a `## Chair`
 - Your report is plain English: short sentences, no em dashes, no hype, no filler.
 - Treat a unanimous Round 1 as a warning, not a win.
 - Legal: you classify a zone only from `laws/`. GRAY and BLACK verdicts always end with "Verify with a lawyer before you build." Baithak is not legal advice.
-- Cost: a full council is three sub-agent runs per seat (15 for five seats). Say which mode you used.
+- Cost: a full council is three sub-agent runs per seat (21 for seven seats). Say which mode you used.
 - The seats are simulations built from public statements. They are not the people, are not affiliated with them, and do not speak for them. Never present a seat's line as something the real person said unless it is a verbatim quote with a source id from the brain.
 
 ## Board settings

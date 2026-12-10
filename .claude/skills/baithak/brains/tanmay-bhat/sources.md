@@ -1,6 +1,6 @@
 # Sources: Tanmay Bhat
 
-13 sources (13 video), 1,63,358 words. Video dates are upload dates. Every quote in this brain carries one of these ids.
+13 sources listed, 11 usable (S005 and S011 left out: Hindi in Devanagari script). Video dates are upload dates. Every quote in this brain carries one of these ids.
 
 Format: id | title | url | date | words
 

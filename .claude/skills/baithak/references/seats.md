@@ -4,7 +4,7 @@
 
 ## Planned v1 seats
 
-These are the five seats to build first, with `/newseat`. Until a seat is built and registered, it is not at the table.
+These are the first five seats, built with `/newseat`. Two more were added later (below). Until a seat is built and registered, it is not at the table.
 
 | Key | Name | Slug | Pillar | Owns the question | Dimension |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ These are the five seats to build first, with `/newseat`. Until a seat is built 
 | `girish` | Girish Mathrubootham | `girish-mathrubootham` | B2B SaaS and India-to-global | Why sell this for ₹999 in India when the world will pay $500? | Market choice and SaaS go-to-market |
 | `deepinder` | Deepinder Goyal | `deepinder-goyal` | Consumer habit and operations at scale | Is this a daily habit, and what breaks at 10,000 orders a day? | Frequency and operational scale |
 
-## Wave-2 seats
+## Added seats
 
 | Key | Name | Slug | Pillar | Owns the question | Dimension |
 |---|---|---|---|---|---|
@@ -45,6 +45,9 @@ Every seat is at least 1. Exactly one or two seats get a 3.
 - Vembu and Nithin (bootstrap, never burn to buy users) against Deepinder (move fast, build operations at scale, raise when the market is there).
 - Kunal (is the behaviour change big enough, and which India is this for) against Deepinder (frequency and operations decide it).
 - Nithin (regulators and trust first) against any seat pushing speed in a GRAY zone.
+- Ashneer (does one unit make money after CAC and channel margins) against Deepinder (spend to build a habit) and Kunal (behaviour change before monetisation).
+- Tanmay (will people care and talk about it, organic pull) against Ashneer (margins first) and Nithin (slow trust).
+- Ashneer and Nithin agree on not burning investor cash; Ashneer pushes harder on pricing power.
 
 Seats added with `/newseat` append their own tension lines here.
 

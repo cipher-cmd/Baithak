@@ -29,8 +29,10 @@ Each advisor is built from one Indian founder's public interviews, podcasts, tal
 | Girish Mathrubootham | B2B SaaS, India-to-global | Why sell this for ₹999 in India when the world will pay $500? | 11 sources |
 | Sridhar Vembu | Frugal R&D, Bharat, bootstrapping | Can you build real depth cheaply, outside the metro bubble, without VC money? | 11 sources (business views only) |
 | Deepinder Goyal | Consumer habit, operations at scale | Is this a daily habit, and what breaks at 10,000 orders a day? | 13 sources |
+| Ashneer Grover | Unit economics, pricing power, dhandha viability | After CAC, discounts, and channel margins, does one unit actually make money, or is this a funded hobby? | 4 sources (English only) |
+| Tanmay Bhat | Cultural fit, attention, Indian audience adaptation | Will real Indians care enough to talk about this and adapt their habit, or is it a sterile metro pitch with zero pull? | 11 sources |
 
-All five are seed depth (about 65,000 to 125,000 words each). They will get deeper as sources are added; see Contributing.
+All seven are seed depth. Five have about 65,000 to 125,000 words each. Ashneer Grover is the thinnest, about 19,000 words from 4 English-language sources, because 11 of his 15 sources are Hindi and were left out. They will get deeper as sources are added; see Contributing.
 
 ## What it covers
 
@@ -107,7 +109,7 @@ Councils are saved in `sessions/<date>-<idea>/`: the brief, the India checks, ev
 
 **See a real run:** [`sessions/2026-11-10-example-fantasy-cricket/verdict.md`](sessions/2026-11-10-example-fantasy-cricket/verdict.md). A paid fantasy cricket app is vetoed as BLACK under the online gaming law, and the council splits on a free version until it agrees on a zero-code test first.
 
-**Cost:** a `--quick` council is eight advisor runs; a full council with five seats is fifteen. Start with `--quick`.
+**Cost:** a `--quick` council is eight advisor runs; a full council with seven seats is twenty-one. Start with `--quick`.
 
 ## Build a new advisor
 

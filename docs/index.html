@@ -5,7 +5,7 @@
 <script>(function () { var d = document.documentElement, m = null; try { m = localStorage.getItem('baithak-motion'); } catch (e) {} if (m === 'off' || (m !== 'on' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('rm'); })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baithak: the Indian founder council</title>
-<meta name="description" content="Bring an idea for India. Five AI advisors check who pays and whether it's legal, argue it out, and hand you a verdict, a 7-day test under ₹5,000, and the point to walk away. Free and open source.">
+<meta name="description" content="Bring an idea for India. Seven AI advisors check who pays and whether it's legal, argue it out, and hand you a verdict, a 7-day test under ₹5,000, and the point to walk away. Free and open source.">
 <meta property="og:title" content="Baithak: bring your idea to the Indian council">
 <meta property="og:description" content="India checks, 8 idea types, a WHITE/GRAY/BLACK legal gate from 24 sourced law files, and a scored verdict. A free Claude Code skill.">
 <meta property="og:image" content="https://cipher-cmd.github.io/Baithak/banner.png">
@@ -750,7 +750,9 @@
     to { stroke-dashoffset: 0; }
   }
 
-  .seats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .seats { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .seats > .seat { grid-column: span 3; }
+  .seats > .seat:nth-child(5) { grid-column: 2 / span 3; } /* last row of 3 sits centred under the 4 above */
   .seats > * { min-width: 0; }
   .seat {
     position: relative;
@@ -1086,7 +1088,7 @@
     html:not(.rm) .rv :is(.ic, .no, .ini, .who > i, .lab > i, .num > i), html:not(.rm) .asks.rv span > i, html:not(.rm) .eyebrow.rv .n { scale: 0; opacity: 0; transition: scale 560ms var(--spring) var(--pd, 520ms), opacity 200ms ease var(--pd, 520ms); }
     html:not(.rm) .rv.in :is(.ic, .no, .ini, .who > i, .lab > i, .num > i), html:not(.rm) .asks.rv.in span > i, html:not(.rm) .eyebrow.rv.in .n { scale: 1; opacity: 1; }
     html:not(.rm) .eyebrow.rv { --pd: 120ms; }
-    html:not(.rm) .rv.d1 { --pd: 600ms; } html:not(.rm) .rv.d2 { --pd: 680ms; } html:not(.rm) .rv.d3 { --pd: 760ms; } html:not(.rm) .rv.d4 { --pd: 840ms; }
+    html:not(.rm) .rv.d1 { --pd: 600ms; } html:not(.rm) .rv.d2 { --pd: 680ms; } html:not(.rm) .rv.d3 { --pd: 760ms; } html:not(.rm) .rv.d4 { --pd: 840ms; } html:not(.rm) .rv.d5 { --pd: 920ms; } html:not(.rm) .rv.d6 { --pd: 1000ms; }
     html:not(.rm) .asks span:nth-child(2) { --pd: 600ms; } html:not(.rm) .asks span:nth-child(3) { --pd: 680ms; } html:not(.rm) .asks span:nth-child(4) { --pd: 760ms; }
     @media (max-width: 900px) { html:not(.rm) .seats .seat .ini { scale: 1; opacity: 1; } }
 
@@ -1147,7 +1149,8 @@
   
 
   @media (max-width: 1100px) {
-    .seats { grid-template-columns: repeat(3, 1fr); }
+    .seats > .seat, .seats > .seat:nth-child(5) { grid-column: span 6; }
+    .seats > .seat:last-child { grid-column: 4 / span 6; }
     .ev { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 900px) {
@@ -1165,9 +1168,9 @@
     .bento .cell.full-sm { grid-column: span 6; }
     .types { grid-template-columns: 1fr 1fr; }
     .board { position: static; }
-    .seats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 18px; scrollbar-width: none; }
-    .seats::-webkit-scrollbar { display: none; }
-    .seat { flex: 0 0 min(76vw, 300px); scroll-snap-align: start; }
+    .seats { grid-template-columns: repeat(2, 1fr); }
+    .seats > .seat, .seats > .seat:nth-child(5), .seats > .seat:last-child { grid-column: auto; }
+    .seats > .seat:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
     .seat.rv { opacity: 1; transform: none; filter: none; }
     .closer .wrap { grid-template-columns: 1fr; align-items: start; }
   }
@@ -1183,6 +1186,8 @@
     .art .label span:last-child { display: none; }
     .hterm { width: 100%; margin: 0; }
     .steps, .types, .ev, .install, .trust { grid-template-columns: 1fr; }
+    .seats { grid-template-columns: 1fr; }
+    .seats > .seat:last-child { width: auto; }
     .install .way:last-child { grid-column: auto; }
     .trust div { padding-bottom: 16px; }
     .bento .cell, .bento .cell.wide { grid-column: span 6; }
@@ -1246,7 +1251,7 @@
         <div>
           <div class="eyebrow in-1">The Indian founder council</div>
           <h1 class="sp" id="h1">Bring your idea to the <mark>Baithak.</mark></h1>
-          <p class="desc in-3">Five AI advisors built from Indian founders. The Chair checks who pays, where it gets stuck, what breaks at scale and what is legal. Then the council argues it out and hands you a verdict.</p>
+          <p class="desc in-3">Seven AI advisors built from Indian founders. The Chair checks who pays, where it gets stuck, what breaks at scale and what is legal. Then the council argues it out and hands you a verdict.</p>
           <div class="actions in-4">
             <a class="btn primary" href="#install"><i class="ph ph-terminal-window"></i>/baithak --quick</a>
             <a class="btn" href="#sample">See a real verdict<i class="ph ph-arrow-down-right"></i></a>
@@ -1296,7 +1301,7 @@
       </div>
 
       <div class="stats" id="stats">
-        <div class="stat"><i class="ic ph ph-armchair"></i><div><strong data-count="5">5</strong><span>Founder seats</span></div></div>
+        <div class="stat"><i class="ic ph ph-armchair"></i><div><strong data-count="7">7</strong><span>Founder seats</span></div></div>
         <div class="stat"><i class="ic ph ph-squares-four"></i><div><strong data-count="8">8</strong><span>Idea types</span></div></div>
         <div class="stat"><i class="ic ph ph-scales"></i><div><strong data-count="24">24</strong><span>Dated law files</span></div></div>
         <div class="stat"><i class="ic ph ph-arrows-clockwise"></i><div><strong>2 or 3</strong><span>Rounds of debate</span></div></div>
@@ -1426,7 +1431,7 @@
   <section class="room" aria-label="The room">
     <div class="pin">
       <div class="frame"><picture><source media="(max-width: 700px)" srcset="room-mobile.jpg" width="900" height="492"><img src="banner.png" alt="A founder at a laptop typing /baithak, facing five empty chairs with nameplates around a table with chai, a notebook of unit economics and a stamped verdict" loading="lazy"></picture></div>
-      <div class="caps"><div class="wrap"><p>Five chairs.</p><p>One table.</p><p>Your idea in the middle.</p></div></div>
+      <div class="caps"><div class="wrap"><p>Seven voices.</p><p>One table.</p><p>Your idea in the middle.</p></div></div>
     </div>
   </section>
 
@@ -1480,7 +1485,7 @@
       </div>
       <div class="steps" id="steps">
         <article class="card step lift rv fl"><div class="no">01</div><h3><i class="ph ph-magnifying-glass" style="margin-right:6px;vertical-align:-0.1em;color:var(--ink)"></i>The Chair checks India</h3><p>Who pays, what kind of business it is, where it gets stuck, what breaks at scale, and the legal zone.</p></article>
-        <article class="card step lift rv ft d1"><div class="no">02</div><h3><i class="ph ph-users-three" style="margin-right:6px;vertical-align:-0.1em;color:var(--ink)"></i>You choose the council</h3><p>The recommended board, the seats you pick, one advisor alone, or all five.</p></article>
+        <article class="card step lift rv ft d1"><div class="no">02</div><h3><i class="ph ph-users-three" style="margin-right:6px;vertical-align:-0.1em;color:var(--ink)"></i>You choose the council</h3><p>The recommended board, the seats you pick, one advisor alone, or all seven.</p></article>
         <article class="card step lift rv d2"><div class="no">03</div><h3><i class="ph ph-chats-circle" style="margin-right:6px;vertical-align:-0.1em;color:var(--ink)"></i>They argue it out</h3><p>Opening views, a debate, revised positions. Every round is saved.</p></article>
         <article class="card step hot rv jg d3"><div class="no">04</div><h3><i class="ph ph-seal-check" style="margin-right:6px;vertical-align:-0.1em;color:var(--ink)"></i>You get a decision</h3><p>A scored verdict, the strongest objection, a 7-day test under ₹5,000 and a point to walk away.</p></article>
       </div>
@@ -1541,11 +1546,11 @@
     <div class="wrap">
       <div class="table-wrap">
         <div>
-          <div class="eyebrow rv"><span class="n">05</span>Five seats, five lenses</div>
-          <h2 class="rv sp">Five chairs fill. <mark>Each sees a different risk.</mark></h2>
-          <p class="lede rv d2">Each advisor is built from one founder's public interviews, talks and letters. Every attributed quote is verbatim, linked to a source and checked by a script.</p>
+          <div class="eyebrow rv"><span class="n">05</span>Seven seats, seven lenses</div>
+          <h2 class="rv sp">Seven chairs fill. <mark>Each sees a different risk.</mark></h2>
+          <p class="lede rv d2">Each advisor is built from one person's public interviews, talks and letters. Every attributed quote is verbatim, linked to a source and checked by a script.</p>
         </div>
-        <svg class="top-table rv zm d2" id="topTable" viewBox="0 0 460 460" aria-label="Interactive Baithak council table with five founder seats">
+        <svg class="top-table rv zm d2" id="topTable" viewBox="0 0 460 460" aria-label="Interactive Baithak council table with seven seats">
           <!-- Outer orbital boundary -->
           <circle class="orbit" cx="230" cy="230" r="215"/>
           <!-- Central Boardroom Table -->
@@ -1561,6 +1566,7 @@
           <g class="seat-pos" data-seat="0" role="button" tabindex="0" aria-label="Seat 01: Nithin Kamath, Zerodha">
             <line class="sightline" x1="230" y1="134" x2="230" y2="88"/>
             <g transform="translate(230, 68)">
+              <g transform="rotate(0)">
               <!-- Base spokes -->
               <path d="M0 2 L-10 12 M0 2 L10 12 M0 2 L-14 -2 M0 2 L14 -2 M0 2 L0 -14" stroke="#4b5058" stroke-width="1.5"/>
               <!-- Seat cushion -->
@@ -1573,32 +1579,36 @@
               <!-- Curved mesh backrest -->
               <path d="M-20 -12 Q0 -22 20 -12" stroke="#8b929c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
               <path d="M-15 -16 Q0 -24 15 -16" stroke="#ffc93c" stroke-width="1.5" fill="none" stroke-linecap="round" class="chair-accent"/>
-              <!-- Initials Disc -->
-              <circle class="seatc" cx="0" cy="2" r="15"/>
-              <text class="seatt" x="0" y="6" text-anchor="middle">NK</text>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="-0" cy="2" r="15"/>
+              <text class="seatt" x="-0" y="6" text-anchor="middle">NK</text>
             </g>
           </g>
 
           <!-- SEAT 02: Kunal Shah (KS) - Obsidian Luxury Lounge Chair -->
           <g class="seat-pos" data-seat="1" role="button" tabindex="0" aria-label="Seat 02: Kunal Shah, CRED">
-            <line class="sightline" x1="322" y1="200" x2="354" y2="189"/>
-            <g transform="translate(382, 180) rotate(252)">
+            <line class="sightline" x1="305.1" y1="170.1" x2="341" y2="141.5"/>
+            <g transform="translate(356.7, 129)">
+              <g transform="rotate(51.4)">
               <!-- Wingback shell -->
               <path d="M-22 -14 C-12 -26 12 -26 22 -14 L20 6 C10 -2 -10 -2 -20 6 Z" fill="#17191d" stroke="#5d626a" stroke-width="1.5" class="chair-body"/>
               <!-- Cushion with gold trim -->
               <ellipse cx="0" cy="4" rx="15" ry="12" fill="#22252c" stroke="#ffc93c" stroke-width="1.2" class="chair-accent"/>
               <!-- Armrests -->
               <path d="M-23 -8 Q-26 6 -17 14 M23 -8 Q26 6 17 14" stroke="#8b929c" stroke-width="2" stroke-linecap="round"/>
-              <!-- Initials Disc -->
-              <circle class="seatc" cx="0" cy="3" r="15"/>
-              <text class="seatt" x="0" y="7" text-anchor="middle">KS</text>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="-2.3" cy="1.9" r="15"/>
+              <text class="seatt" x="-2.3" y="5.9" text-anchor="middle">KS</text>
             </g>
           </g>
 
           <!-- SEAT 03: Sridhar Vembu (SV) - Handcrafted Teakwood & Cane Chair -->
           <g class="seat-pos" data-seat="2" role="button" tabindex="0" aria-label="Seat 03: Sridhar Vembu, Zoho">
-            <line class="sightline" x1="286" y1="308" x2="308" y2="335"/>
-            <g transform="translate(324, 359) rotate(324)">
+            <line class="sightline" x1="323.6" y1="251.4" x2="368.4" y2="261.6"/>
+            <g transform="translate(387.9, 266)">
+              <g transform="rotate(102.9)">
               <!-- Wooden Armrests -->
               <rect x="-24" y="-12" width="5" height="24" rx="2.5" fill="#92400e" stroke="#d97706" stroke-width="1"/>
               <rect x="19" y="-12" width="5" height="24" rx="2.5" fill="#92400e" stroke="#d97706" stroke-width="1"/>
@@ -1608,16 +1618,18 @@
               <path d="M-12 -18 V-6 M-4 -20 V-6 M4 -20 V-6 M12 -18 V-6 M-16 -12 H16" stroke="#b45309" stroke-width="1.2" opacity="0.8" class="chair-accent"/>
               <!-- Seat Cushion -->
               <rect x="-17" y="-6" width="34" height="20" rx="4" fill="#24201a" stroke="#78350f" stroke-width="1.5" class="chair-body"/>
-              <!-- Initials Disc -->
-              <circle class="seatc" cx="0" cy="3" r="15"/>
-              <text class="seatt" x="0" y="7" text-anchor="middle">SV</text>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="-2.9" cy="-0.7" r="15"/>
+              <text class="seatt" x="-2.9" y="3.3" text-anchor="middle">SV</text>
             </g>
           </g>
 
           <!-- SEAT 04: Girish Mathrubootham (GM) - High-Back SaaS Boardroom Chair -->
           <g class="seat-pos" data-seat="3" role="button" tabindex="0" aria-label="Seat 04: Girish Mathrubootham, Freshworks">
-            <line class="sightline" x1="174" y1="308" x2="152" y2="335"/>
-            <g transform="translate(136, 359) rotate(36)">
+            <line class="sightline" x1="271.7" y1="316.5" x2="291.6" y2="357.9"/>
+            <g transform="translate(300.3, 376)">
+              <g transform="rotate(154.3)">
               <!-- High Mesh Back -->
               <path d="M-20 -20 Q0 -26 20 -20 L16 -4 Q0 -8 -16 -4 Z" fill="#1b212b" stroke="#3b82f6" stroke-width="1.5" class="chair-accent"/>
               <line x1="0" y1="-23" x2="0" y2="-5" stroke="#60a5fa" stroke-width="1.5"/>
@@ -1625,16 +1637,18 @@
               <path d="M-22 -8 Q-25 4 -18 12 M22 -8 Q25 4 18 12" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
               <!-- Seat Cushion -->
               <rect x="-17" y="-4" width="34" height="20" rx="5" fill="#1a1e26" stroke="#475569" stroke-width="1.5" class="chair-body"/>
-              <!-- Initials Disc -->
-              <circle class="seatc" cx="0" cy="4" r="15"/>
-              <text class="seatt" x="0" y="8" text-anchor="middle">GM</text>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="-1.7" cy="-3.6" r="15"/>
+              <text class="seatt" x="-1.7" y="0.4" text-anchor="middle">GM</text>
             </g>
           </g>
 
           <!-- SEAT 05: Deepinder Goyal (DG) - High-Velocity Agile Task Chair -->
           <g class="seat-pos" data-seat="4" role="button" tabindex="0" aria-label="Seat 05: Deepinder Goyal, Zomato">
-            <line class="sightline" x1="138" y1="200" x2="106" y2="189"/>
-            <g transform="translate(78, 180) rotate(108)">
+            <line class="sightline" x1="188.3" y1="316.5" x2="168.4" y2="357.9"/>
+            <g transform="translate(159.7, 376)">
+              <g transform="rotate(205.7)">
               <!-- Headrest -->
               <ellipse cx="0" cy="-20" rx="9" ry="4.5" fill="#261c1e" stroke="#f43f5e" stroke-width="1.2" class="chair-accent"/>
               <!-- Agility Backrest -->
@@ -1643,11 +1657,50 @@
               <path d="M-21 -4 L-21 12 M21 -4 L21 12" stroke="#8b929c" stroke-width="2" stroke-linecap="round"/>
               <!-- Cushion -->
               <rect x="-16" y="0" width="32" height="20" rx="5" fill="#1b1719" stroke="#5d626a" stroke-width="1.5"/>
-              <!-- Initials Disc -->
-              <circle class="seatc" cx="0" cy="8" r="15"/>
-              <text class="seatt" x="0" y="12" text-anchor="middle">DG</text>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="3.5" cy="-7.2" r="15"/>
+              <text class="seatt" x="3.5" y="-3.2" text-anchor="middle">DG</text>
             </g>
           </g>
+
+          <!-- SEAT 06: Ashneer Grover (AG) - Square Commercial High-Back -->
+          <g class="seat-pos" data-seat="5" role="button" tabindex="0" aria-label="Seat 06: Ashneer Grover, BharatPe and Shark Tank India">
+            <line class="sightline" x1="136.4" y1="251.4" x2="91.6" y2="261.6"/>
+            <g transform="translate(72.1, 266)">
+              <g transform="rotate(257.1)">
+              <!-- Square high back with rupee-style bars -->
+              <rect x="-18" y="-25" width="36" height="14" rx="2" fill="#14201b" stroke="#34d399" stroke-width="1.5" class="chair-accent"/>
+              <path d="M-9 -21 H9 M-9 -16 H9" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" class="chair-accent"/>
+              <!-- Square armrests -->
+              <rect x="-24" y="-8" width="6" height="20" rx="1" fill="#2a2d33" stroke="#6b7280" stroke-width="1"/>
+              <rect x="18" y="-8" width="6" height="20" rx="1" fill="#2a2d33" stroke="#6b7280" stroke-width="1"/>
+              <!-- Seat -->
+              <rect x="-17" y="-9" width="34" height="23" rx="2" fill="#1a1e1c" stroke="#5d626a" stroke-width="1.5" class="chair-body"/>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="2.9" cy="-0.7" r="15"/>
+              <text class="seatt" x="2.9" y="3.3" text-anchor="middle">AG</text>
+            </g>
+          </g>
+
+          <!-- SEAT 07: Tanmay Bhat (TB) - Creator Bean Bag with Ring Light -->
+          <g class="seat-pos" data-seat="6" role="button" tabindex="0" aria-label="Seat 07: Tanmay Bhat, AIB and creator economy">
+            <line class="sightline" x1="154.9" y1="170.1" x2="119" y2="141.5"/>
+            <g transform="translate(103.3, 129)">
+              <g transform="rotate(308.6)">
+              <!-- Ring-light arc -->
+              <path d="M-14 -14 A16 16 0 0 1 14 -14" stroke="#a3be3c" stroke-width="2.5" fill="none" stroke-linecap="round" class="chair-accent"/>
+              <path d="M-9 -19 A11 11 0 0 1 9 -19" stroke="#a3be3c" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.6" class="chair-accent"/>
+              <!-- Bean bag -->
+              <path d="M-22 6 C-24 -8 -10 -14 0 -12 C10 -14 24 -8 22 6 C22 16 10 20 0 19 C-10 20 -22 16 -22 6 Z" fill="#1d2218" stroke="#5d626a" stroke-width="1.5" class="chair-body"/>
+              </g>
+              <!-- Initials Disc, kept upright -->
+              <circle class="seatc" cx="3.1" cy="2.5" r="15"/>
+              <text class="seatt" x="3.1" y="6.5" text-anchor="middle">TB</text>
+            </g>
+          </g>
+
         </svg>
       </div>
       <div class="seats">
@@ -1656,10 +1709,10 @@
         <article class="seat rv ft d2" data-seat="2"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 03</span></div><span class="ini">SV</span></div><h3>Sridhar Vembu</h3><div class="pillar">Frugal R&amp;D · Bharat</div><p class="ask">Can you build real depth cheaply, outside the metro bubble, without VC money?</p><div class="src"><i class="ph ph-books"></i>11 sources · business views</div></article>
         <article class="seat rv ft d3" data-seat="3"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 04</span></div><span class="ini">GM</span></div><h3>Girish Mathrubootham</h3><div class="pillar">B2B SaaS · India to global</div><p class="ask">Why sell this for ₹999 in India when the world will pay $500?</p><div class="src"><i class="ph ph-books"></i>11 public sources</div></article>
         <article class="seat rv ft d4" data-seat="4"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 05</span></div><span class="ini">DG</span></div><h3>Deepinder Goyal</h3><div class="pillar">Habit · operations · scale</div><p class="ask">Is this a daily habit, and what breaks at 10,000 orders a day?</p><div class="src"><i class="ph ph-books"></i>13 public sources</div></article>
-        <article class="seat rv ft d4" data-seat="5"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 06</span></div><span class="ini">AG</span></div><h3>Ashneer Grover</h3><div class="pillar">Unit economics · dhandha</div><p class="ask">After CAC, discounts, and channel margins, does one unit actually make money, or is this a funded hobby?</p><div class="src"><i class="ph ph-books"></i>4 public sources</div></article>
-        <article class="seat rv ft d4" data-seat="6"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 07</span></div><span class="ini">TB</span></div><h3>Tanmay Bhat</h3><div class="pillar">Cultural fit · attention</div><p class="ask">Will real Indians care enough to talk about this and adapt their habit, or is it a sterile metro pitch?</p><div class="src"><i class="ph ph-books"></i>11 public sources</div></article>
+        <article class="seat rv ft d5" data-seat="5"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 06</span></div><span class="ini">AG</span></div><h3>Ashneer Grover</h3><div class="pillar">Unit economics · dhandha</div><p class="ask">After CAC, discounts, and channel margins, does one unit actually make money, or is this a funded hobby?</p><div class="src"><i class="ph ph-books"></i>4 public sources</div></article>
+        <article class="seat rv ft d6" data-seat="6"><div class="sh"><div class="seat-badge"><i class="ph ph-armchair"></i><span>SEAT 07</span></div><span class="ini">TB</span></div><h3>Tanmay Bhat</h3><div class="pillar">Cultural fit · attention</div><p class="ask">Will real Indians care enough to talk about this and adapt their habit, or is it a sterile metro pitch?</p><div class="src"><i class="ph ph-books"></i>11 public sources</div></article>
       </div>
-      <div class="note rv"><strong>Simulations, not the people.</strong><span>Each question above is that seat's lens, written by Baithak. Not affiliated with or endorsed by the founders. No portraits, photos or voices. Ask one seat with <code style="background:rgba(255,255,255,.08);color:var(--yellow)">/baithak ask nithin …</code></span></div>
+      <div class="note rv"><strong>Simulations, not the people.</strong><span>Each question above is that seat's lens, written by Baithak. Not affiliated with or endorsed by the people they simulate. No portraits, photos or voices. Ask one seat with <code style="background:rgba(255,255,255,.08);color:var(--yellow)">/baithak ask nithin …</code></span></div>
     </div>
   </section>
 
@@ -1736,8 +1789,8 @@
       </div>
       <div class="ev" id="ev">
         <article class="card ink rv clip"><div class="big" data-count="24">24</div><h3>Dated law files</h3><p>Each lists its sources, a last-verified date and what to watch for.</p></article>
-        <article class="card lift rv zo d1"><div class="big" data-count="1191">1,191</div><h3>Sourced quotes</h3><p>Verbatim lines across five brains, each tied to a source id.</p></article>
-        <article class="card lift rv zm d2"><div class="big" data-count="54">54</div><h3>Public sources</h3><p>Interviews, podcasts, talks and letters behind the five seats.</p></article>
+        <article class="card lift rv zo d1"><div class="big" data-count="1404">1,404</div><h3>Sourced quotes</h3><p>Verbatim lines across seven brains, each tied to a source id.</p></article>
+        <article class="card lift rv zm d2"><div class="big" data-count="69">69</div><h3>Public sources</h3><p>Interviews, podcasts, talks and letters behind the seven seats.</p></article>
         <article class="card lift rv zo d3"><div class="big" data-count="0">0</div><h3>Quiet WHITEs</h3><p>Anything outside coverage returns UNMAPPED, never a quiet pass.</p></article>
       </div>
       <div class="trust">
@@ -1781,7 +1834,7 @@
         </div>
       </div>
       <div class="trust">
-        <div class="rv fd"><b>Start small</b><code style="background:rgba(255,255,255,.08);color:var(--yellow)">--quick</code> seats four advisors for two rounds. A full five-seat council is fifteen runs.</div>
+        <div class="rv fd"><b>Start small</b><code style="background:rgba(255,255,255,.08);color:var(--yellow)">--quick</code> seats four advisors for two rounds. A full seven-seat council is twenty-one runs.</div>
         <div class="rv d1"><b>Choose the room</b>The recommended board, the seats you tick, one advisor, or everyone.</div>
         <div class="rv d2"><b>Keep the record</b>Brief, checks, every round and the verdict are saved in <code style="background:rgba(255,255,255,.08);color:var(--yellow)">sessions/</code>.</div>
       </div>
