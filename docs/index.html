@@ -57,6 +57,8 @@
   .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
 
   /* marker highlight: sweeps in when its heading reveals */
+  h1 { isolation: isolate; }
+  h1 mark { position: relative; z-index: -1; }
   mark { color: var(--ink); padding: 0 0.08em; border-radius: 6px; background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .in mark, .on mark { animation: sweep 900ms var(--ease-io) 350ms forwards; }
   @keyframes sweep { to { background-size: 100% 100%; } }
@@ -250,7 +252,7 @@
     color: #e2e8f0;
     font: 600 12.5px var(--mono);
     cursor: pointer;
-    transition: all 180ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
   .marquee-toggle:hover {
     background: rgba(255, 255, 255, 0.12);
@@ -559,7 +561,7 @@
     color: #9ea3a8;
     cursor: pointer;
     font-size: 14px;
-    transition: all 160ms ease;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
   .tcopy:hover, .replay:hover {
     color: var(--yellow);
@@ -716,7 +718,7 @@
     transform: scale(1.15);
     filter: drop-shadow(0 0 14px rgba(255, 201, 60, 0.35));
   }
-  .top-table .seatc { fill: #1f2227; stroke: #5b5f65; stroke-width: 1.5; transition: all 300ms ease; }
+  .top-table .seatc { fill: #1f2227; stroke: #5b5f65; stroke-width: 1.5; transition: fill 300ms ease, stroke 300ms ease, stroke-width 300ms ease; }
   .top-table .seatt { fill: #d1d5db; font: 700 13px var(--mono); transition: fill 300ms ease; }
   .top-table .seat-pos:hover .seatc, .top-table .seat-pos.hl .seatc, .top-table .seat-pos.on .seatc {
     fill: var(--yellow);
@@ -828,9 +830,9 @@
   .board .foot { margin: 10px 0 0; font: 500 11.5px var(--mono); color: var(--dim); }
   .board .how { margin: -6px 0 16px; font-size: 14.5px; color: var(--muted); }
   .seg button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15; min-height: 48px; }
-  .seg button small { font: 600 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .seg button small { font: 600 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
   .rhead { display: flex; justify-content: space-between; padding: 0 2px 8px; font: 600 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
-  .pick { display: inline-block; margin-left: 6px; padding: 2px 7px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--yellow); font: 700 10.5px var(--mono); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; }
+  .pick { display: inline-block; margin-left: 6px; padding: 2px 7px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--yellow); font: 700 11px var(--mono); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; }
   .dl { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; font: 700 11.5px var(--mono); opacity: 0; transform: translateY(4px); transition: opacity 300ms ease, transform 400ms var(--ease-out); }
   .dl.on { opacity: 1; transform: none; }
   .dl.up { color: var(--green); } .dl.down { color: var(--red); }
@@ -1251,7 +1253,7 @@
         <div>
           <div class="eyebrow in-1">The Indian founder council</div>
           <h1 class="sp" id="h1">Bring your idea to the <mark>Baithak.</mark></h1>
-          <p class="desc in-3">Seven AI advisors built from Indian founders. The Chair checks who pays, where it gets stuck, what breaks at scale and what is legal. Then the council argues it out and hands you a verdict.</p>
+          <p class="desc in-3">Seven AI advisors built from the public words of Indian founders and creators. The Chair checks who pays, where it gets stuck, what breaks at scale and what is legal. Then the council argues it out and hands you a verdict.</p>
           <div class="actions in-4">
             <a class="btn primary" href="#install"><i class="ph ph-terminal-window"></i>/baithak --quick</a>
             <a class="btn" href="#sample">See a real verdict<i class="ph ph-arrow-down-right"></i></a>
@@ -1301,7 +1303,7 @@
       </div>
 
       <div class="stats" id="stats">
-        <div class="stat"><i class="ic ph ph-armchair"></i><div><strong data-count="7">7</strong><span>Founder seats</span></div></div>
+        <div class="stat"><i class="ic ph ph-armchair"></i><div><strong data-count="7">7</strong><span>Council seats</span></div></div>
         <div class="stat"><i class="ic ph ph-squares-four"></i><div><strong data-count="8">8</strong><span>Idea types</span></div></div>
         <div class="stat"><i class="ic ph ph-scales"></i><div><strong data-count="24">24</strong><span>Dated law files</span></div></div>
         <div class="stat"><i class="ic ph ph-arrows-clockwise"></i><div><strong>2 or 3</strong><span>Rounds of debate</span></div></div>
